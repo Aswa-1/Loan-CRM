@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reports and Analytics</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #263b5e;
+            color: white;
+        }
+
+        h2, h3 {
+            color: #263b5e;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Reports and Analytics</h2>
+
+    <h3>Overall Statistics</h3>
+
+    <p>Total Leads: {{ total_leads }}</p>
+    <p>Total Customers: {{ total_customers }}</p>
+    <p>Total Employees: {{ total_employees }}</p>
+    <p>Total Loan Applications: {{ total_applications }}</p>
+
+    <h3>Lead Status Report</h3>
+
+    <table>
+        <tr>
+            <th>Lead Status</th>
+            <th>Total Leads</th>
+        </tr>
+
+        {% for item in lead_summary %}
+        <tr>
+            <td>{{ item.status }}</td>
+            <td>{{ item.total }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="2">No lead records found.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h3>Loan Application Report</h3>
+
+    <table>
+        <tr>
+            <th>Application Status</th>
+            <th>Total Applications</th>
+        </tr>
+
+        {% for item in loan_summary %}
+        <tr>
+            <td>{{ item.status }}</td>
+            <td>{{ item.total }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="2">No loan applications found.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="{% url 'admin_dashboard' %}">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>All Call History - Loan CRM</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .sidebar {
+            min-height: 100vh;
+            background: #172554;
+            color: white;
+            padding: 25px 18px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #dbeafe;
+            text-decoration: none;
+            padding: 12px;
+            margin-top: 8px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover {
+            background: #1e40af;
+            color: white;
+        }
+
+        .sidebar h4 {
+            font-weight: bold;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .logout-btn {
+            background: #dc3545;
+            color: white !important;
+            text-align: center;
+            margin-top: 25px !important;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        @media (max-width: 767px) {
+            .sidebar {
+                min-height: auto;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                margin-right: 4px;
+            }
+
+            .main-content {
+                padding: 15px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- Admin Sidebar -->
+        <div class="col-md-2 sidebar">
+
+            <h4>Loan CRM</h4>
+            <p class="small">Admin Panel</p>
+            <hr>
+
+            <a href="{% url 'admin_dashboard' %}">
+                Dashboard
+            </a>
+
+            <a href="{% url 'customer_list' %}">
+                Customers
+            </a>
+
+            <a href="{% url 'add_customer' %}">
+                Add Customer
+            </a>
+
+            <a href="{% url 'lead_list' %}">
+                Leads
+            </a>
+
+            <a href="{% url 'add_lead' %}">
+                Add Lead
+            </a>
+
+            <a href="{% url 'bulk_upload_leads' %}">
+                Bulk Lead Upload
+            </a>
+
+            <a href="{% url 'distribute_leads' %}">
+                Lead Distribution
+            </a>
+
+            <a href="{% url 'employee_list' %}">
+                Employee Management
+            </a>
+
+            <a href="{% url 'employee_performance' %}">
+                Employee Performance
+            </a>
+
+            <a href="{% url 'admin_followups' %}">
+                All Follow-ups
+            </a>
+
+            <a href="{% url 'admin_call_history' %}">
+                All Call History
+            </a>
+
+            <a href="{% url 'admin_documents' %}">
+                Document Verification
+            </a>
+
+            <a href="{% url 'bank_list' %}">
+                Bank Management
+            </a>
+
+            <a href="{% url 'loan_scheme_list' %}">
+                Loan Scheme Management
+            </a>
+
+            <a href="{% url 'loan_application_list' %}">
+                Loan Applications
+            </a>
+
+            <a href="{% url 'admin_reports' %}">
+                Reports & Analytics
+            </a>
+
+            <a href="{% url 'mobile_admin_dashboard' %}">
+                Mobile Admin UI
+            </a>
+
+            <a href="{% url 'logout' %}" class="logout-btn">
+                Logout
+            </a>
+
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-10 p-4 main-content">
+
+            <h2>All Employee Call History</h2>
+
+            <p class="text-muted">
+                Welcome, {{ request.user.username }}!
+            </p>
+
+            <div class="content-card mt-4">
+
+                <h5>Call Records</h5>
+
+                <div class="table-responsive mt-3">
+
+                    <table class="table table-striped table-hover">
+
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Phone</th>
+                                <th>Employee</th>
+                                <th>Call Status</th>
+                                <th>Remarks</th>
+                                <th>Call Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for log in call_logs %}
+
+                            <tr>
+                                <td>
+                                    {{ log.lead.customer.name }}
+                                </td>
+
+                                <td>
+                                    {{ log.lead.customer.phone }}
+                                </td>
+
+                                <td>
+                                    {{ log.employee.username }}
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-primary">
+                                        {{ log.call_status }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    {{ log.remarks|default:"-" }}
+                                </td>
+
+                                <td>
+                                    {{ log.called_at|date:"d-m-Y H:i" }}
+                                </td>
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+                                <td colspan="6" class="text-center">
+                                    No call records available.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

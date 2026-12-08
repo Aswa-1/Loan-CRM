@@ -1,0 +1,34 @@
+
+<div class="col-md-2 sidebar">
+    <h4>Loan CRM</h4>
+    <p class="small">Staff Panel</p>
+    <hr>
+
+    <a href="{% url 'staff_dashboard' %}">
+        My Dashboard
+    </a>
+
+    <a href="{% url 'staff_dashboard' %}#assigned-leads">
+        My Leads
+    </a>
+
+    <a href="{% url 'employee_call_history' %}">
+        Call History
+    </a>
+
+    <a href="{% url 'employee_followups' %}">
+        Follow-ups
+    </a>
+
+    <a href="{% url 'add_followup' %}">
+        Add Follow-up
+    </a>
+
+    <a href="{% url 'staff_loan_applications' %}">
+        My Loan Applications
+    </a>
+
+    <a href="{% url 'logout' %}" class="logout-btn">
+        Logout
+    </a>
+</div>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bulk Lead Upload</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+        h2 {
+            color: #263b5e;
+        }
+        button {
+            background: #263b5e;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .error {
+            color: red;
+        }
+        .success {
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Bulk Lead Upload</h2>
+
+    <p>Upload multiple leads using a CSV file.</p>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if success_count != None %}
+        <p class="success">
+            Successfully uploaded {{ success_count }} leads.
+        </p>
+    {% endif %}
+
+    {% if errors %}
+        <h3>Upload Errors</h3>
+        {% for item in errors %}
+            <p class="error">{{ item }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label>Select CSV File:</label><br><br>
+
+        <input type="file" name="csv_file" accept=".csv" required>
+
+        <br><br>
+
+        <button type="submit">Upload Leads</button>
+    </form>
+
+    <hr>
+
+    <h3>CSV Format</h3>
+
+    <p>Your CSV file must contain these columns:</p>
+
+    <code>
+        name, phone, email, address, status, assigned_to
+    </code>
+
+    <p>Example status: NEW, CONTACTED, INTERESTED</p>
+
+    <a href="{% url 'lead_list' %}">Back to Lead List</a>
+
+</div>
+
+</body>
+</html>

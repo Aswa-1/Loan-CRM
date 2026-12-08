@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Performance - Loan CRM</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .sidebar {
+            min-height: 100vh;
+            background: #172554;
+            color: white;
+            padding: 25px 18px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #dbeafe;
+            text-decoration: none;
+            padding: 12px;
+            margin-top: 8px;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover {
+            background: #1e40af;
+            color: white;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .logout-btn {
+            background: #dc3545;
+            color: white !important;
+            text-align: center;
+            margin-top: 25px !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- Sidebar -->
+        <div class="col-md-2 sidebar">
+            <h4>Loan CRM</h4>
+            <hr>
+
+            <a href="/">Dashboard</a>
+            <a href="{% url 'admin_followups' %}">All Follow-ups</a>
+            <a href="{% url 'admin_call_history' %}">All Call History</a>
+            <a href="{% url 'employee_performance' %}">Employee Performance</a>
+
+            <a href="{% url 'logout' %}" class="logout-btn">
+                Logout
+            </a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-10 p-4">
+
+            <h2>Employee Performance Report</h2>
+
+            <p class="text-muted">
+                Welcome, {{ request.user.username }}!
+            </p>
+
+            <div class="content-card mt-4">
+
+                <h5>Employee Performance Details</h5>
+
+                <div class="table-responsive mt-3">
+
+                    <table class="table table-striped table-hover">
+
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Assigned Leads</th>
+                                <th>Total Calls</th>
+                                <th>Completed Follow-ups</th>
+                                <th>Pending Follow-ups</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for item in performance_data %}
+
+                            <tr>
+                                <td>{{ item.employee.username }}</td>
+
+                                <td>{{ item.assigned_leads }}</td>
+
+                                <td>{{ item.total_calls }}</td>
+
+                                <td>
+                                    <span class="badge bg-success">
+                                        {{ item.completed_followups }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-warning text-dark">
+                                        {{ item.pending_followups }}
+                                    </span>
+                                </td>
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+                                <td colspan="5" class="text-center">
+                                    No employee records available.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lead Distribution</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #263b5e;
+            color: white;
+        }
+
+        select {
+            padding: 10px;
+            margin: 10px 0;
+            width: 250px;
+        }
+
+        button {
+            background: #263b5e;
+            color: white;
+            padding: 11px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Lead Distribution</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Select Employee:</label><br>
+
+        <select name="employee" required>
+            <option value="">Choose Employee</option>
+
+            {% for employee in employees %}
+                <option value="{{ employee.id }}">
+                    {{ employee.username }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Select</th>
+                    <th>Customer Name</th>
+                    <th>Phone</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for lead in leads %}
+                <tr>
+                    <td>
+                        <input
+                            type="checkbox"
+                            name="lead_ids"
+                            value="{{ lead.id }}"
+                        >
+                    </td>
+
+                    <td>{{ lead.customer.name }}</td>
+                    <td>{{ lead.customer.phone }}</td>
+                    <td>{{ lead.get_status_display }}</td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="4">No unassigned leads available.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <br>
+
+        <button type="submit">Distribute Selected Leads</button>
+
+    </form>
+
+    <br>
+
+    <a href="{% url 'admin_dashboard' %}">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

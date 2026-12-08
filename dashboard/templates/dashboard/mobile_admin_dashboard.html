@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mobile Admin Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f4f9;
+            color: #263b5e;
+        }
+
+        header {
+            background: #263b5e;
+            color: white;
+            padding: 22px;
+        }
+
+        header h2 {
+            margin: 0 0 5px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            padding: 18px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #00000012;
+        }
+
+        .card p {
+            color: #777;
+            margin-bottom: 8px;
+        }
+
+        .card h2 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        .section-title {
+            margin-top: 28px;
+        }
+
+        .menu a {
+            display: block;
+            background: white;
+            padding: 16px;
+            margin-bottom: 10px;
+            border-radius: 9px;
+            text-decoration: none;
+            color: #263b5e;
+            font-weight: bold;
+            box-shadow: 0 2px 6px #00000010;
+        }
+
+        .menu a:hover {
+            background: #e5ebf5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Loan CRM</h2>
+    <p>Mobile Admin Dashboard</p>
+</header>
+
+<div class="container">
+
+    <h3>Dashboard Overview</h3>
+
+    <div class="stats">
+
+        <div class="card">
+            <p>Total Leads</p>
+            <h2>{{ total_leads }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Total Customers</p>
+            <h2>{{ total_customers }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Total Employees</p>
+            <h2>{{ total_employees }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Loan Applications</p>
+            <h2>{{ total_applications }}</h2>
+        </div>
+
+    </div>
+
+    <h3 class="section-title">Management</h3>
+
+    <div class="menu">
+
+        <a href="{% url 'lead_list' %}">Lead Management</a>
+
+        <a href="{% url 'add_lead' %}">Add Lead</a>
+
+        <a href="{% url 'bulk_upload_leads' %}">Bulk Lead Upload</a>
+
+        <a href="{% url 'distribute_leads' %}">Lead Distribution</a>
+
+        <a href="{% url 'employee_list' %}">Employee Management</a>
+
+        <a href="{% url 'employee_performance' %}">Employee Performance</a>
+
+        <a href="{% url 'customer_list' %}">Customer Management</a>
+
+        <a href="{% url 'admin_followups' %}">Follow-up Management</a>
+
+        <a href="{% url 'admin_documents' %}">Document Verification</a>
+
+        <a href="{% url 'bank_list' %}">Bank Management</a>
+
+        <a href="{% url 'loan_scheme_list' %}">Loan Scheme Management</a>
+
+        <a href="{% url 'loan_application_list' %}">Loan Applications</a>
+
+        <a href="{% url 'admin_call_history' %}">Call History</a>
+        <a href="{% url 'admin_reports' %}">Reports & Analytics</a>
+
+        <a href="{% url 'logout' %}">Logout</a>
+
+    </div>
+
+</div>
+
+<footer>
+    Loan CRM Admin Portal
+</footer>
+
+</body>
+</html>

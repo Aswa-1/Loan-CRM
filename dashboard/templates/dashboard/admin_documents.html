@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Uploaded Documents</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>All Uploaded Documents</h2>
+
+        <a href="/" class="btn btn-secondary">
+            Back to Dashboard
+        </a>
+    </div>
+
+    <div class="card shadow-sm p-4">
+
+        <!-- Search Form -->
+        <form method="GET" class="mb-4">
+            <div class="input-group">
+
+                <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search by customer name..."
+                    value="{{ search_query }}"
+                >
+
+                <button type="submit" class="btn btn-primary">
+                    Search
+                </button>
+
+                <a href="{% url 'admin_documents' %}"
+                   class="btn btn-secondary">
+                    Clear
+                </a>
+
+            </div>
+        </form>
+
+        <!-- Documents Table -->
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Customer</th>
+                        <th>Document Type</th>
+                        <th>Uploaded Date</th>
+                        <th>Document</th>
+                        <th>Status</th>
+                        <th>Remarks</th>
+                        <th>Verification</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for document in documents %}
+
+                    <tr>
+
+                        <td>{{ document.customer.name }}</td>
+
+                        <td>
+                            {{ document.get_document_type_display }}
+                        </td>
+
+                        <td>
+                            {{ document.uploaded_at|date:"d-m-Y H:i" }}
+                        </td>
+
+                        <td>
+                            <a
+                                href="{% url 'view_document' document.id %}"
+                                target="_blank"
+                                class="btn btn-primary btn-sm">
+                                View Document
+                            </a>
+                        </td>
+
+                        <!-- Status -->
+                        <td>
+                            {% if document.verification_status == 'APPROVED' %}
+                                <span class="badge bg-success">Approved</span>
+
+                            {% elif document.verification_status == 'REJECTED' %}
+                                <span class="badge bg-danger">Rejected</span>
+
+                            {% else %}
+                                <span class="badge bg-warning text-dark">Pending</span>
+                            {% endif %}
+                        </td>
+
+                        <!-- Remarks -->
+                        <td>
+                            {{ document.verification_remarks|default:"-" }}
+                        </td>
+
+                        <!-- Verification Actions -->
+                        <td>
+
+                            {% if document.verification_status == 'PENDING' %}
+
+                            <form method="POST"
+                                  action="{% url 'verify_document' document.id %}">
+
+                                {% csrf_token %}
+
+                                <input
+                                    type="text"
+                                    name="verification_remarks"
+                                    class="form-control form-control-sm mb-2"
+                                    placeholder="Enter remarks">
+
+                                <button
+                                    type="submit"
+                                    name="status"
+                                    value="APPROVED"
+                                    class="btn btn-success btn-sm mb-1">
+                                    Approve
+                                </button>
+
+                                <button
+                                    type="submit"
+                                    name="status"
+                                    value="REJECTED"
+                                    class="btn btn-danger btn-sm mb-1">
+                                    Reject
+                                </button>
+
+                            </form>
+
+                            {% else %}
+
+                                <small class="text-muted">
+                                    Verified:
+                                    {{ document.verified_at|date:"d-m-Y H:i" }}
+                                </small>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">
+                            No documents found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
